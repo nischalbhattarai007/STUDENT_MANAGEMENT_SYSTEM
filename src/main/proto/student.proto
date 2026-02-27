@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.studentmanage";
+option java_outer_classname = "STUDENT_MANAGEMENT_SYSTEM";
+option objc_class_prefix = "HLW";
+
+package com.studentmanage;
+
+service STUDENT_MANAGEMENT_SYSTEMService {
+    rpc AddStudent (RequestStudent) returns (ResponseStudent);
+    rpc UpdateStudent(RequestStudent) returns (ResponseStudent);
+    rpc DeleteStudent(StudentId) returns (DeleteResponse);
+    rpc GetStudentById(StudentId) returns (ResponseStudent);
+    rpc GetAllStudent(Empty) returns (stream ResponseStudent);
+}
+message RequestStudent{
+    int64 id=1;
+    string name=2;
+    string address=3;
+    string email=4;
+    string phone_number=5;
+}
+message ResponseStudent{
+    int64 id=1;
+    string name=2;
+    string address=3;
+    string email=4;
+    string phone_number=5;
+}
+message StudentId{
+    int64 id=1;
+}
+message DeleteResponse{
+    string message=1;
+}
+message Empty{
+
+}
+
