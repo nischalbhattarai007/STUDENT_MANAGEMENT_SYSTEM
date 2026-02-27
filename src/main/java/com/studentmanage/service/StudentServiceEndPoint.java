@@ -131,7 +131,7 @@ public void deleteStudent(StudentId studentId, StreamObserver<DeleteResponse> re
         try{
             boolean deleted=studentService.deleteStudent(studentId.getId());
             if(!deleted){
-                logger.warn("Student with id : {}"+studentId.getId() +"not found");
+                logger.warn(" Student with id : {} ", studentId.getId() + " not found ");
                 responseObserver.onError(
                         Status.NOT_FOUND
                                 .withDescription("Student with id :"+studentId.getId() +"not found")
